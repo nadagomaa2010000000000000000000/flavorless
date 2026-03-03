@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>يلااااااااااااااا بيناااااااااااااااااا</h1>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0fFKtwcEos1KZY5ol-8bbvXZQVURI5gplIw&s" alt=""><br>
+<details>
+  <summary>خدلك بصة يا فنان</summary>
+مع تحياتي عيسى الوزان</details>
+<h2>عداد عمري بيعد و هنموت كلنا</h2>
+<button command="show-modal" commandfor="my-dialog">كلمتين</button>
+
+<dialog id="my-dialog">
+  <p>نو امان لاي مان مهما كان</p>
+  <button commandfor="my-dialog" command="close">مع السلامة يا حب</button>
+</dialog>
+<p id="count" style="font-size:40px;">0</p>
+
+<button onclick="increaseCount()">+</button>
+<button onclick="decreaseCount()">-</button>
+<button onclick="resetCount()">Reset</button>
+<button onclick="saveCount()">Save</button>
+<button onclick="loadCount()">Load</button><br><br>
+<small>
+    اي يا جن مش هتحن</small>
+    
+<script>
+let count = 0;
+
+function updateCount() {
+  document.getElementById("count").innerHTML = count;
+}
+
+function increaseCount() {
+  count++;
+  updateCount();
+}
+
+function decreaseCount() {
+  count--;
+  updateCount();
+}
+
+function resetCount() {
+  count = 0;
+  updateCount();
+}
+
+function saveCount() {
+  localStorage.setItem("count", count);
+}
+
+function loadCount() {
+  let saved = localStorage.getItem("count");
+  if (saved !== null) {
+    count = Number(saved);
+  }
+  updateCount();
+}
+</script>
+
+</body>
+</html>
